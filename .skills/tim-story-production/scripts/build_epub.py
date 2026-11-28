@@ -211,6 +211,7 @@ def build(story_dir: Path, output: Path) -> None:
 
         title = xml_text(data["title"])
         language = xml_text(data["language"])
+        toc_label = "Садржај" if data["language"].lower().startswith("sr") else "Содержание"
         write_text(
             text_dir / "cover.xhtml",
             f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -231,7 +232,7 @@ def build(story_dir: Path, output: Path) -> None:
             epub / "nav.xhtml",
             f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="{language}"><head><title>{title}</title></head>
-<body><nav epub:type="toc"><h1>Содержание</h1><ol><li><a href="text/story.xhtml">{title}</a></li></ol></nav></body></html>
+<body><nav epub:type="toc"><h1>{toc_label}</h1><ol><li><a href="text/story.xhtml">{title}</a></li></ol></nav></body></html>
 """,
         )
         write_text(
