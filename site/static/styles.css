@@ -22,7 +22,7 @@ body { margin: 0; min-width: 320px; background:
   radial-gradient(circle at 95% 18%, rgba(132, 167, 137, .18), transparent 29rem),
   var(--paper); }
 a { color: inherit; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: .7rem 1rem; background: var(--ink); color: white; border-radius: .6rem; }
 .skip-link:focus { top: 1rem; }
