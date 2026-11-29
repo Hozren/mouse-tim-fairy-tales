@@ -22,6 +22,7 @@ from PIL import Image
 
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 LOCALE_ORDER = ("ru", "en", "sr")
+ASSET_VERSION = re.sub(r"[^a-zA-Z0-9._-]", "", os.getenv("GITHUB_SHA", "local"))[:12] or "local"
 LOCALES: dict[str, dict[str, Any]] = {
     "ru": {
         "html_lang": "ru", "path": "", "label": "RUS",
@@ -235,7 +236,7 @@ def head(title: str, description: str, asset_prefix: str, canonical: str, locale
   {alternate_links}
   <link rel="alternate" hreflang="x-default" href="{esc(alternate_urls['ru'])}">
   <link rel="icon" href="{asset_prefix}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{asset_prefix}styles.css">
+  <link rel="stylesheet" href="{asset_prefix}styles.css?v={ASSET_VERSION}">
   <title>{esc(title)}</title>
 </head>"""
 
@@ -311,7 +312,7 @@ def index_page(stories: list[Story], base_url: str, repository: str, locale: str
   </section>
 </main>
 {footer('./', repository, locale)}
-<script src="{asset_prefix}app.js" defer></script>
+<script src="{asset_prefix}app.js?v={ASSET_VERSION}" defer></script>
 </body></html>
 """
 
