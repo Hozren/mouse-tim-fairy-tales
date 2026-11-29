@@ -1,6 +1,6 @@
 # Выборочная сборка и публикация книг
 
-Обновлено: 2026-11-25. Автор: Аркан. Источники: `.github/workflows/build-stories.yml`, `.github/scripts/detect_changed_stories.py`, репозиторные сборщики.
+Обновлено: 2026-11-29. Автор: Аркан. Источники: `.github/workflows/build-stories.yml`, `.github/workflows/pages.yml`, `.github/scripts/detect_changed_stories.py`, `site/generate.py`, репозиторные сборщики.
 
 ## Детекция
 
@@ -19,3 +19,11 @@
 PR и сторонние ветки только собирают и проверяют, ничего не публикуют. Права верхнего уровня — `contents: read`, у build job — `contents: write` для Releases; fork PR сохраняет ограничения GitHub. Архивные Actions artifacts больше не создаются.
 
 Готовые книги: https://github.com/Hozren/mouse-tim-fairy-tales/releases.
+
+## Каталог GitHub Pages
+
+Workflow `pages.yml` запускается после успешного завершения `Build changed stories` в `main`, поэтому новая книга сначала получает проверенные EPUB/PDF в Releases, а затем попадает в каталог. Ручной запуск также доступен. Публикуется стандартный Pages artifact с правами `pages: write` и `id-token: write`; исходники репозитория доступны только для чтения.
+
+`site/generate.py` обнаруживает книги по `generated/*/book.json` без ручного центрального списка. Для каждой книги он проверяет slug, обложку и сцены, генерирует адаптивные WebP-обложки и три превью, главную карточку и отдельную страницу. Необязательный объект `site` в `book.json` задаёт краткое описание, аудиторию и порядок; отсутствие объекта не мешает автоматическому добавлению книги. При сборке workflow запрос к GitHub Releases подставляет прямые ссылки на актуальные EPUB/PDF. `site/check_site.py` проверяет HTML, локальные ссылки, метаданные и alt-тексты до публикации.
+
+Результат генерируется в игнорируемый `_site/`; скомпилированный сайт и оптимизированные производные не коммитятся. Публичный адрес: https://hozren.github.io/mouse-tim-fairy-tales/.

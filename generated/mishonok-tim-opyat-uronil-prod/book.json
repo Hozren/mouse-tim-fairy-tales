@@ -5,6 +5,11 @@
   "identifier": "urn:uuid:01344116-8c9f-46cb-a4c6-50feaf306027",
   "slug": "mishonok-tim-opyat-uronil-prod",
   "cover": "images/cover.png",
+  "site": {
+    "summary": "Ночная авария, тревожный чат и мышиная команда спасения. Айтишная пародия для тех, кто хоть раз дежурил на проде.",
+    "audience": "adults",
+    "order": 40
+  },
   "rendering": {
     "max_image_dimension": 1100,
     "jpeg_quality": 76

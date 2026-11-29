@@ -5,6 +5,11 @@
   "identifier": "urn:uuid:67639f83-775a-4b6a-821e-8f698796ccf2",
   "slug": "mishonok-tim-lili-nadevaet-vse-srazu",
   "cover": "images/cover.png",
+  "site": {
+    "summary": "Лили решает надеть все любимые вещи одновременно. Весёлая история о выборе, удобстве и собственном наряде.",
+    "audience": "children",
+    "order": 10
+  },
   "stylesheet": "epub.css",
   "rendering": {
     "max_image_dimension": 1100,

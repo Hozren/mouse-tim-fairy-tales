@@ -5,6 +5,11 @@
   "identifier": "urn:uuid:48718994-9ad2-48a6-bfb8-c52e0c797fbe",
   "slug": "mishonok-tim-i-politsiya-chistyh-komnat",
   "cover": "images/cover.png",
+  "site": {
+    "summary": "Тим и Джоди не верят маминому предупреждению — пока на пороге не появляются настоящие инспекторы чистых комнат.",
+    "audience": "children",
+    "order": 50
+  },
   "rendering": {
     "max_image_dimension": 1100,
     "jpeg_quality": 76

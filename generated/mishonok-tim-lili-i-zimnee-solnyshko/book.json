@@ -5,6 +5,11 @@
   "identifier": "urn:uuid:35fcd252-9375-4a57-bcbf-83ab39b7fcc9",
   "slug": "mishonok-tim-lili-i-zimnee-solnyshko",
   "cover": "images/cover.png",
+  "site": {
+    "summary": "Лили видит за окном яркое солнце и выбирает летний сарафан. Тим помогает ей понять, почему солнечный день бывает холодным.",
+    "audience": "children",
+    "order": 20
+  },
   "rendering": {
     "max_image_dimension": 1100,
     "jpeg_quality": 76

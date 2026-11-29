@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 _dist/
+_site/
 
 # Publication binaries live in Releases, not Git.
 /origin/*.epub

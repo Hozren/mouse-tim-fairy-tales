@@ -3,6 +3,9 @@
 Репозиторий для исследования детских книг о мышонке Тиме и создания новых неофициальных иллюстрированных сказок на основе выявленных литературных принципов.
 
 [![Build changed stories](https://github.com/Hozren/mouse-tim-fairy-tales/actions/workflows/build-stories.yml/badge.svg)](https://github.com/Hozren/mouse-tim-fairy-tales/actions/workflows/build-stories.yml)
+[![Publish story catalog](https://github.com/Hozren/mouse-tim-fairy-tales/actions/workflows/pages.yml/badge.svg)](https://github.com/Hozren/mouse-tim-fairy-tales/actions/workflows/pages.yml)
+
+Витрина книг: [hozren.github.io/mouse-tim-fairy-tales](https://hozren.github.io/mouse-tim-fairy-tales/).
 
 ## Что находится в проекте
 
@@ -11,6 +14,7 @@
 - `docs/` — литературный анализ, описание сборочного pipeline и реестр производных артефактов;
 - `.skills/tim-story-production/` — воспроизводимый процесс подготовки сказки, раскадровки, иллюстраций, EPUB и PDF;
 - `.github/workflows/build-stories.yml` — выборочная сборка изменённых сказок в GitHub Actions.
+- `site/` и `.github/workflows/pages.yml` — автоматически создаваемый каталог книг на GitHub Pages.
 
 В `generated/` находятся сказки:
 
@@ -50,6 +54,16 @@ python .skills/tim-story-production/scripts/build_pdf.py \
 GitHub Actions анализирует Git diff и формирует отдельный matrix job только для изменённых директорий `generated/<story-slug>/`. Для каждой выбранной сказки при push в основную ветку публикуется отдельный GitHub Release с двумя прямыми файлами: EPUB и PDF, без ZIP. Новая сказка обнаруживается автоматически; изменение существующей создаёт новую версию. PR только проверяются. Изменения остальных сказок не вызывают их пересборку.
 
 Ручной запуск `workflow_dispatch` или push тега `books-*` пересобирает все сказки. Подробности: [docs/build-pipeline.md](docs/build-pipeline.md).
+
+После успешного завершения сборочного workflow запускается публикация GitHub Pages. Генератор `site/generate.py` сам находит все `generated/*/book.json`, создаёт общую витрину, отдельную страницу каждой книги, оптимизированные WebP-обложки и превью первых трёх сцен. Актуальные EPUB/PDF берутся из Releases. Для локальной проверки:
+
+```bash
+python site/generate.py --fetch-releases
+python site/check_site.py _site
+python -m http.server 8000 --directory _site
+```
+
+Описание карточки хранится в необязательном объекте `site` внутри `book.json`; без него новая сказка всё равно попадёт в каталог с базовыми значениями.
 
 ## Как добавить новую сказку
 
