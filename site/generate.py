@@ -118,10 +118,11 @@ def safe_child(root: Path, relative: str, label: str) -> Path:
 
 
 def load_releases(repository: str, token: str | None) -> list[dict[str, Any]]:
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "mouse-tim-pages-builder"}
+    headers = {"Accept": "application/vnd.github+json", "Cache-Control": "no-cache", "User-Agent": "mouse-tim-pages-builder"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    request = urllib.request.Request(f"https://api.github.com/repos/{repository}/releases?per_page=100", headers=headers)
+    cache_buster = int(datetime.now(UTC).timestamp())
+    request = urllib.request.Request(f"https://api.github.com/repos/{repository}/releases?per_page=100&_={cache_buster}", headers=headers)
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
 
@@ -129,7 +130,8 @@ def load_releases(repository: str, token: str | None) -> list[dict[str, Any]]:
 def release_links(slug: str, repository: str, releases: list[dict[str, Any]]) -> dict[str, str]:
     fallback = f"https://github.com/{repository}/releases"
     prefix = f"story-{slug}-"
-    release = next((item for item in releases if item.get("tag_name", "").startswith(prefix) and not item.get("draft") and not item.get("prerelease")), None)
+    matching = [item for item in releases if item.get("tag_name", "").startswith(prefix) and not item.get("draft") and not item.get("prerelease")]
+    release = max(matching, key=lambda item: item.get("published_at") or item.get("created_at") or "", default=None)
     if not release:
         return {"page": fallback}
     links = {"page": release.get("html_url", fallback)}
