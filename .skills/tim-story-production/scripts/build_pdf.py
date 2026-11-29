@@ -60,6 +60,9 @@ def build(story_dir: Path, output: Path, font_path: Path) -> None:
         pdf.add_page()
         pdf.set_font("Story", size=18)
         pdf.multi_cell(0, 9, data["title"], align="C")
+        pdf.ln(2)
+        pdf.set_font("Story", size=11)
+        pdf.multi_cell(0, 6, data["creator"], align="C")
         pdf.ln(5)
         rendering = data["rendering"]
         cover = write_jpeg_derivative(

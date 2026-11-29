@@ -52,11 +52,28 @@ def all_story_slugs(root: Path) -> set[str]:
     generated = root / "generated"
     if not generated.is_dir():
         return set()
-    return {
-        item.name
-        for item in generated.iterdir()
-        if item.is_dir() and SLUG_RE.fullmatch(item.name)
-    }
+    return {item.name for item in generated.iterdir() if item.is_dir() and SLUG_RE.fullmatch(item.name) and (item / "site.json").is_file()}
+
+
+def edition_entries(root: Path, story_slug: str) -> list[dict[str, str]]:
+    story_dir = root / "generated" / story_slug
+    site_path = story_dir / "site.json"
+    if not site_path.is_file():
+        return []
+    site = json.loads(site_path.read_text(encoding="utf-8"))
+    entries: list[dict[str, str]] = []
+    for edition in (site.get("editions") or {}).values():
+        book_path = (story_dir / edition["book"]).resolve()
+        if not book_path.is_relative_to(story_dir.resolve()) or not book_path.is_file():
+            raise SystemExit(f"error: invalid edition book path in {site_path}: {edition.get('book')}")
+        book = json.loads(book_path.read_text(encoding="utf-8"))
+        slug = book.get("slug", "")
+        if not SLUG_RE.fullmatch(slug):
+            raise SystemExit(f"error: invalid edition slug in {book_path}: {slug}")
+        entries.append({"slug": slug, "path": book_path.parent.relative_to(root).as_posix(), "story": story_slug})
+    if not entries:
+        raise SystemExit(f"error: story has no editions: {site_path}")
+    return entries
 
 
 def changed_story_slugs(root: Path, base: str, head: str) -> set[str]:
@@ -123,14 +140,11 @@ def main() -> None:
         else:
             base = empty_tree()
         slugs = changed_story_slugs(root, base, args.head)
-    include = [
-        {"slug": slug, "path": f"generated/{slug}"}
-        for slug in sorted(slugs)
-    ]
+    include = [entry for story_slug in sorted(slugs) for entry in edition_entries(root, story_slug)]
     matrix = json.dumps({"include": include}, ensure_ascii=True, separators=(",", ":"))
     count = str(len(include))
 
-    print(f"Detected {count} story directories")
+    print(f"Detected {count} story editions")
     for item in include:
         print(f"  {item['path']}")
 

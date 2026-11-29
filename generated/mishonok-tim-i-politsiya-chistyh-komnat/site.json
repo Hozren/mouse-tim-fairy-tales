@@ -1,0 +1,28 @@
+{
+  "id": "mishonok-tim-i-politsiya-chistyh-komnat",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 50,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим и полиция чистых комнат",
+      "summary": "Тим и Джоди не верят маминому предупреждению — пока на пороге не появляются настоящие инспекторы чистых комнат."
+    },
+    "en": {
+      "title": "Tim the Little Mouse and the Clean Room Police",
+      "summary": "Tim and Jody ignore Mom’s warning—until the real Clean Room Inspectors arrive at the door."
+    },
+    "sr": {
+      "title": "Миш Тим и полиција чистих соба",
+      "summary": "Тим и Џоди не послушају маму — и на вратима се заиста појави полиција чистих соба."
+    }
+  },
+  "editions": {
+    "ru": { "book": "book.json" },
+    "sr": { "book": "editions/sr/book.json" }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "mishonok-tim-lili-i-zimnee-solnyshko",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 20,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим. Лили и зимнее солнышко",
+      "summary": "Лили видит за окном яркое солнце и выбирает летний сарафан. Тим помогает ей понять, почему солнечный день бывает холодным."
+    },
+    "en": {
+      "title": "Tim the Little Mouse: Lili and the Winter Sun",
+      "summary": "Lili sees bright sunshine and chooses a summer dress. Tim helps her understand why a sunny day can still be cold."
+    },
+    "sr": {
+      "title": "Миш Тим: Лили и зимско сунце",
+      "summary": "Лили види јарко сунце и бира летњу хаљину. Тим јој помаже да разуме зашто сунчан дан ипак може бити хладан."
+    }
+  },
+  "editions": {
+    "ru": { "book": "book.json" }
+  }
+}

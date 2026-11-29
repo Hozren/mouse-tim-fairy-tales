@@ -1,0 +1,27 @@
+{
+  "id": "mishonok-tim-opyat-uronil-prod",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "adults",
+  "order": 40,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим опять уронил прод",
+      "summary": "Ночная авария, тревожный чат и мышиная команда спасения. Айтишная пародия для тех, кто хоть раз дежурил на проде."
+    },
+    "en": {
+      "title": "Tim the Little Mouse Brought Production Down Again",
+      "summary": "A midnight outage, an anxious chat, and a mouse rescue team. An IT parody for anyone who has ever been on call."
+    },
+    "sr": {
+      "title": "Миш Тим је опет оборио прод",
+      "summary": "Ноћни квар, узнемирен чет и мишја спасилачка екипа. ИТ пародија за све који су икада дежурали на проду."
+    }
+  },
+  "editions": {
+    "ru": { "book": "book.json" }
+  }
+}

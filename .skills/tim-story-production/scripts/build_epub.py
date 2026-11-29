@@ -19,6 +19,7 @@ from PIL import Image, ImageOps
 
 DEFAULT_CSS = """body { font-family: serif; line-height: 1.45; margin: 5%; }
 h1 { text-align: center; }
+.byline { text-align: center; text-indent: 0; font-style: italic; }
 p { text-indent: 1.2em; margin: 0.35em 0; }
 figure { margin: 1.25em 0 0.8em; break-before: page; page-break-before: always; }
 figure:first-of-type { break-before: auto; page-break-before: auto; }
@@ -225,7 +226,7 @@ def build(story_dir: Path, output: Path) -> None:
             f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="{language}"><head>
 <title>{title}</title><link rel="stylesheet" href="../styles/book.css"/></head>
-<body><h1>{title}</h1>{''.join(scene_markup)}</body></html>
+<body><h1>{title}</h1><p class="byline">{xml_text(data['creator'])}</p>{''.join(scene_markup)}</body></html>
 """,
         )
         write_text(

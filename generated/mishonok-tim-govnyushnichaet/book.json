@@ -1,15 +1,10 @@
 {
   "title": "Мышонок Тим говнюшничает",
-  "creator": "Аркан / ИИ — неофициальная история по замыслу пользователя",
+  "creator": "Андрей Тумаков",
   "language": "ru",
   "identifier": "urn:uuid:c5462c1e-137d-4f43-8844-b16c0d8102c9",
   "slug": "mishonok-tim-govnyushnichaet",
   "cover": "images/cover.png",
-  "site": {
-    "summary": "Почему короткое важное дело иногда хочется откладывать бесконечно — и как маленький первый шаг возвращает время для игры.",
-    "audience": "children",
-    "order": 30
-  },
   "rendering": {
     "max_image_dimension": 1100,
     "jpeg_quality": 76

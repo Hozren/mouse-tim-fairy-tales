@@ -1,0 +1,27 @@
+{
+  "id": "mishonok-tim-govnyushnichaet",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 30,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим говнюшничает",
+      "summary": "Почему короткое важное дело иногда хочется откладывать бесконечно — и как маленький первый шаг возвращает время для игры."
+    },
+    "en": {
+      "title": "Tim the Little Mouse Is Being a Little Jerk",
+      "summary": "Why can a tiny important task be postponed forever—and how does one small first step bring playtime back?"
+    },
+    "sr": {
+      "title": "Миш Тим се понаша безобразно",
+      "summary": "Зашто се кратак важан задатак понекад одлаже унедоглед — и како један мали први корак враћа време за игру?"
+    }
+  },
+  "editions": {
+    "ru": { "book": "book.json" }
+  }
+}

@@ -16,6 +16,9 @@ class LinkParser(HTMLParser):
         self.images: list[tuple[str, str]] = []
         self.language_links = 0
         self.current_languages = 0
+        self.story_ids: list[str] = []
+        self.edition_ids: list[str] = []
+        self.author_links = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -27,6 +30,12 @@ class LinkParser(HTMLParser):
             self.language_links += 1
             if values.get("aria-current") == "page":
                 self.current_languages += 1
+        if "data-story-card" in values:
+            self.story_ids.append(values.get("data-story-id") or "")
+        if values.get("data-edition"):
+            self.edition_ids.append(values["data-edition"] or "")
+        if tag == "a" and "github.com/Hozren" in (values.get("href") or ""):
+            self.author_links += 1
         if tag == "img":
             source = values.get("src")
             if source:
@@ -61,6 +70,12 @@ def main() -> None:
             errors.append(f"missing metadata: {page.relative_to(root)}")
         if parser_.language_links != 3 or parser_.current_languages != 1:
             errors.append(f"invalid language switch in {page.relative_to(root)}")
+        if parser_.story_ids and (len(parser_.story_ids) != len(set(parser_.story_ids)) or not all(parser_.story_ids)):
+            errors.append(f"duplicate or missing story ids in {page.relative_to(root)}")
+        if "/stories/" in page.as_posix() and not parser_.edition_ids:
+            errors.append(f"story has no downloadable editions in {page.relative_to(root)}")
+        if parser_.author_links == 0:
+            errors.append(f"author link missing in {page.relative_to(root)}")
         for source, alt in parser_.images:
             if not alt.strip():
                 errors.append(f"empty image alt in {page.relative_to(root)}: {source}")

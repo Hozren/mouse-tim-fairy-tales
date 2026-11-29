@@ -5,7 +5,7 @@ Create this file only after the story and scene plan are final. It is an explici
 ```json
 {
   "title": "Book title",
-  "creator": "Local project",
+  "creator": "Андрей Тумаков",
   "language": "ru",
   "identifier": "urn:uuid:replace-with-a-real-uuid",
   "slug": "lowercase-story-slug",
@@ -29,6 +29,8 @@ Create this file only after the story and scene plan are final. It is an explici
 ```
 
 Required top-level fields are `title`, `creator`, `language`, `identifier`, `slug`, `cover`, and a non-empty `scenes` array. The optional `stylesheet` points to a CSS file inside the story directory; when omitted, the builder uses its own readable default.
+
+`creator` is the published book author and must be `Андрей Тумаков` for this project. It is written into EPUB metadata and content and into PDF metadata and the title page. Do not replace it with the agent name, tool name, or production credit.
 
 Each scene requires `image`, `alt`, and a non-empty `paragraphs` array. Paths are relative to the story directory and must remain inside it. Images must be PNG, JPEG, GIF, or SVG. Use continuous filenames `scene-01` through `scene-N`; the builder checks this order.
 

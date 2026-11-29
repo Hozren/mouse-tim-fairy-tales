@@ -1,15 +1,10 @@
 {
   "title": "Миш Тим и полиција чистих соба",
-  "creator": "Аркан / ВИ — незванична прича по замисли корисника",
+  "creator": "Андрей Тумаков",
   "language": "sr-Cyrl",
   "identifier": "urn:uuid:186464d2-7600-4d9f-aee7-00e0d370188f",
   "slug": "mis-tim-i-policija-cistih-soba",
   "cover": "images/cover.png",
-  "site": {
-    "summary": "Тим и Џоди не послушају маму — и на вратима се заиста појави полиција чистих соба. Српско издање ћирилицом.",
-    "audience": "children",
-    "order": 60
-  },
   "rendering": {
     "max_image_dimension": 1100,
     "jpeg_quality": 76

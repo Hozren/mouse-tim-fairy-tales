@@ -1,0 +1,27 @@
+{
+  "id": "mishonok-tim-lili-nadevaet-vse-srazu",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 10,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим. Лили надевает всё сразу!",
+      "summary": "Лили решает надеть все любимые вещи одновременно. Весёлая история о выборе, удобстве и собственном наряде."
+    },
+    "en": {
+      "title": "Tim the Little Mouse: Lili Wears Everything at Once!",
+      "summary": "Lili decides to wear all her favorite clothes at once. A cheerful story about choice, comfort, and creating an outfit of her own."
+    },
+    "sr": {
+      "title": "Миш Тим: Лили облачи све одједном!",
+      "summary": "Лили одлучује да обуче све омиљене ствари одједном. Весела прича о избору, удобности и сопственој одевној комбинацији."
+    }
+  },
+  "editions": {
+    "ru": { "book": "book.json" }
+  }
+}

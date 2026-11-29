@@ -5,7 +5,7 @@ description: Create a new unofficial illustrated children's story in the local �
 
 # Tim Story Production
 
-Produce one complete story under `generated/<story-slug>/` from the repository root. Treat `origin/` as read-only and never present the result as an official continuation or as a work by the original author.
+Produce one complete story under `generated/<story-id>/` from the repository root. One directory represents one narrative work, not one language edition. Treat `origin/` as read-only and never present the result as an official continuation or as a work by the original author.
 
 Before writing:
 
@@ -16,7 +16,9 @@ Before writing:
 
 Create the text and scene plan before generating images. Build a visual character anchor first, then use it as a reference for the cover and every scene. Generate original compositions with the corpus's broad visual qualities; do not copy a published illustration or request imitation of a named illustrator.
 
-Keep master images in `images/`. Create `book.json` only after text and scene numbering are final; its schema is in [references/book-json-schema.md](references/book-json-schema.md). Install `.github/requirements-build.txt`, then build the EPUB with:
+Keep shared master images in `images/`. Create `book.json` only after text and scene numbering are final; its schema is in [references/book-json-schema.md](references/book-json-schema.md). Create the required website manifest described in [references/site-json-schema.md](references/site-json-schema.md), including localized title and summary for every supported website locale. The first checked edition may remain at the story root. Add later translations below `editions/<locale>/` and register them in the same `site.json`; never create a second top-level story directory for a translation.
+
+Install `.github/requirements-build.txt`, then build the EPUB with:
 
 ```bash
 python3 .skills/tim-story-production/scripts/build_epub.py \
@@ -30,7 +32,7 @@ python3 .skills/tim-story-production/scripts/build_pdf.py \
   generated/<story-slug>
 ```
 
-Both builders default to the repository’s ignored `_dist/<story-slug>/`. Publish EPUB/PDF through GitHub Releases using a `books-*` tag; do not commit publication binaries or ZIP duplicates. Preserve unpacked books in `origin/` for analysis; original EPUB archives are intentionally omitted.
+Both builders default to the repository’s ignored `_dist/<edition-slug>/`. Publish each language edition as its own EPUB/PDF pair through GitHub Releases; do not commit publication binaries or ZIP duplicates. Preserve unpacked books in `origin/` for analysis; original EPUB archives are intentionally omitted.
 
 The builders validate required metadata, scene/image alignment, internal references, ZIP integrity, the EPUB `mimetype` entry, the PDF header, and the PDF page count. Do not report completion until all literary, visual, artifact, EPUB, and PDF checks pass.
 

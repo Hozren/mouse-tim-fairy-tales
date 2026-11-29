@@ -10,7 +10,7 @@ if (controls.length && cards.length) {
       controls.forEach((item) => item.setAttribute('aria-pressed', String(item === control)));
       let visible = 0;
       cards.forEach((card) => {
-        const show = active === 'all' || card.dataset.audience === active || card.dataset.language === active;
+        const show = active === 'all' || card.dataset.audience === active;
         card.hidden = !show;
         if (show) visible += 1;
       });
