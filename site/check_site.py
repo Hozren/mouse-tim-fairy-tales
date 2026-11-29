@@ -14,6 +14,8 @@ class LinkParser(HTMLParser):
         super().__init__()
         self.links: list[str] = []
         self.images: list[tuple[str, str]] = []
+        self.language_links = 0
+        self.current_languages = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -21,6 +23,10 @@ class LinkParser(HTMLParser):
             value = values.get("href") or values.get("src")
             if value:
                 self.links.append(value)
+        if tag == "a" and "lang-link" in (values.get("class") or "").split():
+            self.language_links += 1
+            if values.get("aria-current") == "page":
+                self.current_languages += 1
         if tag == "img":
             source = values.get("src")
             if source:
@@ -53,6 +59,8 @@ def main() -> None:
         parser_.feed(content)
         if "<title>" not in content or 'name="description"' not in content:
             errors.append(f"missing metadata: {page.relative_to(root)}")
+        if parser_.language_links != 3 or parser_.current_languages != 1:
+            errors.append(f"invalid language switch in {page.relative_to(root)}")
         for source, alt in parser_.images:
             if not alt.strip():
                 errors.append(f"empty image alt in {page.relative_to(root)}: {source}")

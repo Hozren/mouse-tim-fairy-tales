@@ -33,6 +33,11 @@ button { font: inherit; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 850; letter-spacing: -.02em; }
 .brand-mark { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: var(--accent); color: white; box-shadow: 0 5px 16px rgba(189, 90, 58, .28); }
 .nav-note { color: var(--muted); font-size: .9rem; }
+.nav-tools { display: flex; align-items: center; gap: 1rem; }
+.language-switch { display: inline-flex; padding: .2rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 253, 248, .78); }
+.lang-link { min-width: 2.8rem; padding: .4rem .55rem; border-radius: 999px; color: var(--muted); font-size: .72rem; font-weight: 850; letter-spacing: .04em; text-align: center; text-decoration: none; }
+.lang-link:hover, .lang-link:focus-visible { color: var(--ink); }
+.lang-link[aria-current="page"] { background: var(--ink); color: white; }
 
 .hero { padding: clamp(3rem, 8vw, 7rem) 0 3.5rem; }
 .hero-inner { max-width: 820px; }
@@ -115,6 +120,10 @@ h1 { margin-bottom: 1.15rem; font-family: Georgia, "Times New Roman", serif; fon
   .detail-cover { width: min(100%, 380px); margin: 0 auto; }
   .scene:nth-child(even) img { order: 0; }
   .actions .button { width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .brand-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
