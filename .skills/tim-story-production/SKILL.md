@@ -16,7 +16,7 @@ Before writing:
 
 Create the text and scene plan before generating images. Build a visual character anchor first, then use it as a reference for the cover and every scene. Generate original compositions with the corpus's broad visual qualities; do not copy a published illustration or request imitation of a named illustrator.
 
-Keep shared master images in `images/`. Create `book.json` only after text and scene numbering are final; its schema is in [references/book-json-schema.md](references/book-json-schema.md). Create the required website manifest described in [references/site-json-schema.md](references/site-json-schema.md), including localized title and summary for every supported website locale. The first checked edition may remain at the story root. Add later translations below `editions/<locale>/` and register them in the same `site.json`; never create a second top-level story directory for a translation.
+Keep shared master images in `images/`. Create `book.json` only after text and scene numbering are final; its schema is in [references/book-json-schema.md](references/book-json-schema.md). Create the required website manifest described in [references/site-json-schema.md](references/site-json-schema.md), including localized title and summary for every supported website locale. The first checked edition may remain at the story root. Add later translations below `editions/<locale>/`, set `source_root` to `../..` when they reuse the canonical story images, and register them in the same `site.json`; never create a second top-level story directory or copy the master illustrations for a translation.
 
 Install `.github/requirements-build.txt`, then build the EPUB with:
 

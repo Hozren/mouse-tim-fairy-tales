@@ -19,6 +19,7 @@ Every top-level story directory must contain `site.json`. One manifest represent
   },
   "editions": {
     "ru": { "book": "book.json" },
+    "en": { "book": "editions/en/book.json" },
     "sr": { "book": "editions/sr/book.json" }
   }
 }
@@ -33,3 +34,4 @@ Rules:
 5. Each edition has its own `book.json`, language code, slug, EPUB/PDF build, and GitHub Release. A translated edition is not a second story and must not receive another top-level `generated/` directory.
 6. `author.name` must match `creator` in every listed `book.json`.
 7. `audience` is `children` or `adults`; `order` controls catalog order.
+8. Translations may reuse the canonical `images/` by setting `source_root` to `../..` in their `book.json`; do not duplicate identical master images into every language directory.

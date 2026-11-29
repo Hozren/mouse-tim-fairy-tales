@@ -48,6 +48,7 @@ def place_centered_image(pdf: FPDF, image_path: Path, max_height: float) -> None
 
 def build(story_dir: Path, output: Path, font_path: Path) -> None:
     data = load_manifest(story_dir)
+    source_root = data["_source_root"]
     pdf = FPDF(format="A4", unit="mm")
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.set_title(data["title"])
@@ -66,7 +67,7 @@ def build(story_dir: Path, output: Path, font_path: Path) -> None:
         pdf.ln(5)
         rendering = data["rendering"]
         cover = write_jpeg_derivative(
-            safe_source(story_dir, data["cover"]),
+            safe_source(source_root, data["cover"]),
             temp_dir / "cover.jpg",
             rendering["max_image_dimension"],
             rendering["jpeg_quality"],
@@ -75,7 +76,7 @@ def build(story_dir: Path, output: Path, font_path: Path) -> None:
 
         for index, scene in enumerate(data["scenes"], start=1):
             pdf.add_page()
-            source = safe_source(story_dir, scene["image"])
+            source = safe_source(source_root, scene["image"])
             image_path = write_jpeg_derivative(
                 source,
                 temp_dir / f"scene-{index:02d}.jpg",

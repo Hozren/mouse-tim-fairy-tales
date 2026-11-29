@@ -76,6 +76,18 @@ def load_manifest(story_dir: Path) -> dict:
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", data["slug"]):
         fail("slug must contain lowercase ASCII letters, digits, and hyphens")
 
+    canonical_root = story_dir
+    while canonical_root != canonical_root.parent and not (canonical_root / "site.json").is_file():
+        canonical_root = canonical_root.parent
+    if not (canonical_root / "site.json").is_file():
+        fail("cannot find canonical story directory containing site.json")
+    source_root = (story_dir / data.get("source_root", ".")).resolve()
+    try:
+        source_root.relative_to(canonical_root.resolve())
+    except ValueError:
+        fail("source_root escapes canonical story directory")
+    data["_source_root"] = source_root
+
     rendering = data.get("rendering", {})
     if not isinstance(rendering, dict):
         fail("rendering must be an object")
@@ -94,7 +106,7 @@ def load_manifest(story_dir: Path) -> dict:
         "max_image_dimension": max_dimension,
     }
 
-    safe_source(story_dir, data["cover"])
+    safe_source(source_root, data["cover"])
     for index, scene in enumerate(data["scenes"], start=1):
         if not isinstance(scene, dict):
             fail(f"scene {index} must be an object")
@@ -108,7 +120,7 @@ def load_manifest(story_dir: Path) -> dict:
         expected = f"scene-{index:02d}"
         if Path(scene["image"]).stem != expected:
             fail(f"scene {index} image must be named {expected}.*")
-        safe_source(story_dir, scene["image"])
+        safe_source(source_root, scene["image"])
     return data
 
 
@@ -167,6 +179,7 @@ def prepare_epub_image(source: Path, target_stem: Path, data: dict) -> Path:
 
 def build(story_dir: Path, output: Path) -> None:
     data = load_manifest(story_dir)
+    source_root = data["_source_root"]
     with tempfile.TemporaryDirectory(prefix="tim-story-epub-") as temp_name:
         root = Path(temp_name)
         epub = root / "EPUB"
@@ -188,10 +201,10 @@ def build(story_dir: Path, output: Path) -> None:
         )
 
         css_source = data.get("stylesheet")
-        css = safe_source(story_dir, css_source).read_text(encoding="utf-8") if css_source else DEFAULT_CSS
+        css = safe_source(source_root, css_source).read_text(encoding="utf-8") if css_source else DEFAULT_CSS
         write_text(styles / "book.css", css)
 
-        cover_source = safe_source(story_dir, data["cover"])
+        cover_source = safe_source(source_root, data["cover"])
         cover_target = prepare_epub_image(cover_source, media / "cover", data)
         cover_name = cover_target.name
         cover_type = image_media_type(cover_target)
@@ -199,7 +212,7 @@ def build(story_dir: Path, output: Path) -> None:
         assets: list[tuple[str, str, str]] = []
         scene_markup: list[str] = []
         for index, scene in enumerate(data["scenes"], start=1):
-            source = safe_source(story_dir, scene["image"])
+            source = safe_source(source_root, scene["image"])
             target = prepare_epub_image(source, media / f"scene-{index:02d}", data)
             target_name = target.name
             assets.append((f"scene-image-{index:02d}", f"media/{target_name}", image_media_type(target)))
@@ -212,7 +225,8 @@ def build(story_dir: Path, output: Path) -> None:
 
         title = xml_text(data["title"])
         language = xml_text(data["language"])
-        toc_label = "Садржај" if data["language"].lower().startswith("sr") else "Содержание"
+        language_code = data["language"].lower()
+        toc_label = "Садржај" if language_code.startswith("sr") else "Contents" if language_code.startswith("en") else "Содержание"
         write_text(
             text_dir / "cover.xhtml",
             f"""<?xml version="1.0" encoding="UTF-8"?>
