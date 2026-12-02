@@ -1,0 +1,29 @@
+{
+  "id": "mishonok-tim-i-pirog-po-svoemu",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 60,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим и пирог по-своему",
+      "summary": "Тим очень хочет помочь дедушке испечь пирог, но самовольно меняет каждое поручение и узнаёт, почему настоящая помощь начинается с умения слушать."
+    },
+    "en": {
+      "title": "Tim the Little Mouse and the Do-It-My-Way Pie",
+      "summary": "Tim is eager to help Grandpa bake a pie, but changing every task on his own teaches him that real help begins with listening."
+    },
+    "sr": {
+      "title": "Миш Тим и пита на његов начин",
+      "summary": "Тим жарко жели да помогне деди да испече питу, али самовољно мења сваки задатак и учи да права помоћ почиње пажљивим слушањем."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}

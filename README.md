@@ -16,7 +16,9 @@
 - `.github/workflows/build-stories.yml` — выборочная сборка изменённых сказок в GitHub Actions.
 - `site/` и `.github/workflows/pages.yml` — автоматически создаваемый каталог книг на GitHub Pages.
 
-В `generated/` находятся пять сказок. Языковые издания одной истории не дублируют её в списке:
+В `generated/` находятся шесть сказок. Языковые издания одной истории не дублируют её в списке:
+
+- [«Мышонок Тим и пирог по-своему»](generated/mishonok-tim-i-pirog-po-svoemu/story.md) — история о том, что настоящая помощь начинается с умения слушать и согласовывать свои идеи; 17 сцен, русское издание.
 
 - [«Мышонок Тим и полиция чистых комнат»](generated/mishonok-tim-i-politsiya-chistyh-komnat/story.md) — одна сказка с русским, английским и [сербским](generated/mishonok-tim-i-politsiya-chistyh-komnat/editions/sr/story.md) изданиями; каждое имеет собственные EPUB3/PDF в Releases.
 
