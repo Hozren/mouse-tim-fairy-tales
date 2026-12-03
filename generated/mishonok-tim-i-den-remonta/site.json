@@ -1,0 +1,29 @@
+{
+  "id": "mishonok-tim-i-den-remonta",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 70,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим и день ремонта",
+      "summary": "Из-за одной неосторожной игры планы семьи меняются, и Тим узнаёт, как короткая пауза помогает сберечь вещи, время и деньги для настоящих приключений."
+    },
+    "en": {
+      "title": "Tim the Little Mouse and Repair Day",
+      "summary": "One careless game changes the family’s plans, and Tim learns how a short pause can save belongings, time, and money for real adventures."
+    },
+    "sr": {
+      "title": "Миш Тим и дан за поправке",
+      "summary": "Једна неопрезна игра мења породичне планове, а Тим учи како кратка пауза чува ствари, време и новац за праве авантуре."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}
