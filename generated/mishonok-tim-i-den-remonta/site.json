@@ -24,6 +24,12 @@
   "editions": {
     "ru": {
       "book": "book.json"
+    },
+    "en": {
+      "book": "editions/en/book.json"
+    },
+    "sr": {
+      "book": "editions/sr/book.json"
     }
   }
 }
