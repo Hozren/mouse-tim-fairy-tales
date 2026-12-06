@@ -1,0 +1,29 @@
+{
+  "id": "mishonok-tim-i-bolshaya-zimnyaya-gorka",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 80,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим и большая зимняя горка",
+      "summary": "После короткой платной горки в Белграде Тим попадает в сибирскую зиму, где спуски никто не считает: ледяные скульптуры, длинные склоны, снежки и горячий чай из термоса."
+    },
+    "en": {
+      "title": "Tim the Little Mouse and the Great Winter Slide",
+      "summary": "After one short paid ride in Belgrade, Tim discovers a Siberian winter where nobody counts the runs: ice sculptures, long snowy slopes, snowballs, and hot tea from a thermos."
+    },
+    "sr": {
+      "title": "Миш Тим и велики зимски тобоган",
+      "summary": "После једног кратког плаћеног спуста у Београду, Тим открива сибирску зиму у којој нико не броји вожње: ледене скулптуре, дуге падине, грудвање и топао чај из термоса."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}
