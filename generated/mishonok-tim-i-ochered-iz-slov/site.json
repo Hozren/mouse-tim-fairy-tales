@@ -1,0 +1,29 @@
+{
+  "id": "mishonok-tim-i-ochered-iz-slov",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 90,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим и очередь из слов",
+      "summary": "Тим очень хочет рассказать о мультфильме, но сначала учится дожидаться своей очереди, подавать понятный знак и отличать интересную новость от того, что нужно сказать немедленно."
+    },
+    "en": {
+      "title": "Tim the Little Mouse and the Queue of Words",
+      "summary": "Tim cannot wait to tell everyone about a cartoon, but first he learns how to wait for his turn, give a clear signal, and tell an interesting story from something that must be said right away."
+    },
+    "sr": {
+      "title": "Миш Тим и ред за речи",
+      "summary": "Тим једва чека да исприча цртани филм, али најпре учи да сачека свој ред, да јасан знак и разликује занимљиву вест од онога што мора одмах да каже."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}
