@@ -1,0 +1,29 @@
+{
+  "id": "mishonok-tim-papa-spit",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 100,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим. Папа спит!",
+      "summary": "Тим уверен, что утром уже можно шуметь, пока сам не пытается поспать под топот, крики и грохот. Семейная игра помогает ему научиться беречь чужой сон дома и в подъезде."
+    },
+    "en": {
+      "title": "Tim the Little Mouse. Dad Is Sleeping!",
+      "summary": "Tim thinks morning means it is fine to make noise, until footsteps, shouting, and rattling wake him from his own nap. A family game helps him protect other people's sleep at home and in the hallway."
+    },
+    "sr": {
+      "title": "Миш Тим. Тата спава!",
+      "summary": "Тим мисли да ујутру већ сме да се прави бука, све док њега не пробуде трчање, вика и лупа. Породична игра му помаже да чува туђи сан код куће и у ходнику."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}
