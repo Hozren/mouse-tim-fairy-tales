@@ -35,7 +35,8 @@ LOCALES: dict[str, dict[str, Any]] = {
             "language_ru": "Русский", "language_en": "English", "language_sr": "Српски", "audience_children": "Для детей", "audience_adults": "Взрослая пародия",
             "description": "Каталог новых неофициальных иллюстрированных сказок про мышонка Тима.", "footer_project": "Неофициальный творческий проект", "github": "Исходники на GitHub", "all_stories": "Все сказки", "breadcrumbs": "Хлебные крошки",
             "author": "Автор", "available_editions": "Доступные издания", "edition_files": "Издание на языке: {language}", "download_epub": "Скачать EPUB", "download_pdf": "Скачать PDF", "open_files": "Открыть файлы издания", "release": "Версия и файлы в GitHub Releases",
-            "look_inside": "Заглянуть внутрь", "story_start": "Начало истории", "preview_note": "Фрагмент одного из доступных изданий. Полные версии с иллюстрациями находятся в EPUB и PDF.",
+            "read_online": "Читать на странице", "look_inside": "Веб-книга", "story_start": "Читать сказку", "preview_note": "Полный текст со всеми иллюстрациями. Можно читать прямо здесь, не скачивая книгу.",
+            "reading_language": "Текст доступен на языке: {language}", "back_to_top": "Вернуться к обложке", "back_catalog": "Все сказки",
             "scene": "Сцена {number}", "scene_alt": "Иллюстрация к сцене {number} сказки «{title}»",
             "disclaimer": "Неофициальная творческая работа. Проект не связан с издателем и не является официальным продолжением серии. Права на оригинальных персонажей принадлежат правообладателям."
         },
@@ -51,7 +52,8 @@ LOCALES: dict[str, dict[str, Any]] = {
             "language_ru": "Russian", "language_en": "English", "language_sr": "Serbian", "audience_children": "For children", "audience_adults": "Adult parody",
             "description": "A catalog of new unofficial illustrated stories about Tim the Little Mouse.", "footer_project": "Unofficial creative project", "github": "Source on GitHub", "all_stories": "All stories", "breadcrumbs": "Breadcrumbs",
             "author": "Author", "available_editions": "Available editions", "edition_files": "{language} edition", "download_epub": "Download EPUB", "download_pdf": "Download PDF", "open_files": "Open edition files", "release": "Version and files on GitHub Releases",
-            "look_inside": "Look inside", "story_start": "The story begins", "preview_note": "A sample from one available edition. Complete illustrated editions are offered as EPUB and PDF.",
+            "read_online": "Read on this page", "look_inside": "Web book", "story_start": "Read the story", "preview_note": "The complete text with every illustration. Read it here without downloading the book.",
+            "reading_language": "Text available in: {language}", "back_to_top": "Back to the cover", "back_catalog": "All stories",
             "scene": "Scene {number}", "scene_alt": "Illustration for scene {number} of “{title}”",
             "disclaimer": "This is an unofficial creative work. The project is not affiliated with the publisher and is not an official continuation of the series. Rights to the original characters belong to their respective owners."
         },
@@ -67,7 +69,8 @@ LOCALES: dict[str, dict[str, Any]] = {
             "language_ru": "Руски", "language_en": "Енглески", "language_sr": "Српски", "audience_children": "За децу", "audience_adults": "Пародија за одрасле",
             "description": "Каталог нових незваничних илустрованих прича о мишу Тиму.", "footer_project": "Незванични креативни пројекат", "github": "Изворни код на GitHub-у", "all_stories": "Све приче", "breadcrumbs": "Путања странице",
             "author": "Аутор", "available_editions": "Доступна издања", "edition_files": "Издање на језику: {language}", "download_epub": "Преузми EPUB", "download_pdf": "Преузми PDF", "open_files": "Отвори датотеке издања", "release": "Верзија и датотеке на GitHub Releases",
-            "look_inside": "Завирите у књигу", "story_start": "Почетак приче", "preview_note": "Одломак из једног доступног издања. Цела илустрована издања доступна су у EPUB и PDF формату.",
+            "read_online": "Читај на страници", "look_inside": "Веб-књига", "story_start": "Читај причу", "preview_note": "Цео текст са свим илустрацијама. Причу можете читати овде без преузимања књиге.",
+            "reading_language": "Текст је доступан на језику: {language}", "back_to_top": "Назад на корицу", "back_catalog": "Све приче",
             "scene": "Сцена {number}", "scene_alt": "Илустрација за сцену {number} приче „{title}”",
             "disclaimer": "Ово је незванично креативно дело. Пројекат није повезан са издавачем и није званични наставак серијала. Права на оригиналне ликове припадају њиховим носиоцима."
         },
@@ -343,11 +346,12 @@ def story_page(story: Story, base_url: str, repository: str, locale: str) -> str
     story_url = locale_url(base_url, locale, story.slug)
     cover_url = f"{base_url}assets/covers/{story.slug}-900.webp"
     audience_label, edition_labels = story_labels(story, locale)
-    previews = []
-    for index, scene in enumerate(edition.scenes[:3], start=1):
-        paragraphs = "".join(f"<p>{esc(text)}</p>" for text in scene.get("paragraphs", [])[:3])
-        previews.append(f"""<article class="scene">
-  <img src="{asset_prefix}previews/{story.slug}-{index:02d}.webp" width="760" height="507" alt="{esc(t['scene_alt'].format(number=index, title=title))}" loading="lazy">
+    scenes = []
+    for index, scene in enumerate(edition.scenes, start=1):
+        paragraphs = "".join(f"<p>{esc(text)}</p>" for text in scene.get("paragraphs", []))
+        scene_alt = scene.get("alt") or t["scene_alt"].format(number=index, title=title)
+        scenes.append(f"""<article class="scene" data-scene="{index}">
+  <img src="{asset_prefix}scenes/{story.slug}-{index:02d}-760.webp" srcset="{asset_prefix}scenes/{story.slug}-{index:02d}-760.webp 760w, {asset_prefix}scenes/{story.slug}-{index:02d}-1200.webp 1200w" sizes="(max-width: 650px) calc(100vw - 3.2rem), (max-width: 1100px) 46vw, 540px" width="1200" height="800" alt="{esc(scene_alt)}" loading="lazy" decoding="async">
   <div><p class="scene-label">{t['scene'].format(number=f'{index:02d}')}</p><div class="scene-copy" lang="{esc(edition.language)}">{paragraphs}</div></div>
 </article>""")
     json_ld = json.dumps({"@context": "https://schema.org", "@type": "Book", "name": title, "author": {"@type": "Person", "name": story.author_name, "url": story.author_url}, "description": summary, "image": cover_url, "url": story_url, "isFamilyFriendly": story.audience == "children", "workExample": [{"@type": "Book", "name": item.title, "inLanguage": item.language} for item in story.editions.values()]}, ensure_ascii=False).replace("</", "<\\/")
@@ -359,11 +363,12 @@ def story_page(story: Story, base_url: str, repository: str, locale: str) -> str
   <section class="book-hero">
     <picture class="detail-cover"><img src="{asset_prefix}covers/{story.slug}-900.webp" width="900" height="1350" alt="{esc(t['cover_alt'].format(title=title))}"></picture>
     <div class="detail-copy"><p class="eyebrow">{audience_label}</p><h1>{esc(title)}</h1>
-      <p class="byline detail-byline">{t['author']}: <a href="{esc(story.author_url)}">{esc(story.author_name)}</a></p><p class="detail-summary">{esc(summary)}</p><div class="detail-meta"><span class="pill">{esc(edition_labels)}</span><span class="pill">EPUB · PDF</span></div>
+      <p class="byline detail-byline">{t['author']}: <a href="{esc(story.author_url)}">{esc(story.author_name)}</a></p><p class="detail-summary">{esc(summary)}</p><div class="detail-meta"><span class="pill">{esc(edition_labels)}</span><span class="pill">EPUB · PDF · HTML</span></div>
+      <p><a class="button primary read-online" href="#read-story">{t['read_online']}</a></p>
       {download_editions(story, locale)}
     </div>
   </section>
-  <section class="preview-section" aria-labelledby="preview-title"><div class="preview-intro"><p class="eyebrow">{t['look_inside']}</p><h2 id="preview-title">{t['story_start']}</h2><p>{t['preview_note']}</p></div><div class="scene-list">{''.join(previews)}</div></section>
+  <section id="read-story" class="reader-section" aria-labelledby="reader-title" data-scene-count="{len(edition.scenes)}" data-paragraph-count="{sum(len(scene.get('paragraphs', [])) for scene in edition.scenes)}"><div class="reader-intro"><p class="eyebrow">{t['look_inside']}</p><h2 id="reader-title">{t['story_start']}</h2><p>{t['preview_note']}</p><p class="reading-language">{esc(t['reading_language'].format(language=language_label(edition.locale, locale)))}</p></div><div class="scene-list">{''.join(scenes)}</div><nav class="reader-end" aria-label="{esc(t['story_start'])}"><a class="button" href="#main">{t['back_to_top']}</a><a class="button" href="{home}">{t['back_catalog']}</a></nav></section>
   <aside class="disclaimer">{t['disclaimer']}</aside>
 </main>
 {footer(home, repository, locale)}
@@ -393,9 +398,10 @@ def build(root: Path, output: Path, repository: str, base_url: str, fetch_releas
         save_webp(story.cover, output / "assets" / "covers" / f"{story.slug}-560.webp", 560)
         save_webp(story.cover, output / "assets" / "covers" / f"{story.slug}-900.webp", 900)
         edition = story.preview_edition("ru")
-        for index, scene in enumerate(edition.scenes[:3], start=1):
+        for index, scene in enumerate(edition.scenes, start=1):
             source = safe_child(edition.book_path.parent, scene["image"], "scene image")
-            save_webp(source, output / "assets" / "previews" / f"{story.slug}-{index:02d}.webp", 760, 80)
+            save_webp(source, output / "assets" / "scenes" / f"{story.slug}-{index:02d}-760.webp", 760, 80)
+            save_webp(source, output / "assets" / "scenes" / f"{story.slug}-{index:02d}-1200.webp", 1200, 82)
     urls: list[str] = []
     for locale in LOCALE_ORDER:
         locale_dir = output / LOCALES[locale]["path"]

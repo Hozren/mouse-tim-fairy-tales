@@ -19,6 +19,11 @@ class LinkParser(HTMLParser):
         self.story_ids: list[str] = []
         self.edition_ids: list[str] = []
         self.author_links = 0
+        self.declared_scene_count: int | None = None
+        self.declared_paragraph_count: int | None = None
+        self.scene_ids: list[int] = []
+        self.reader_paragraphs = 0
+        self.in_scene_copy = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -34,6 +39,21 @@ class LinkParser(HTMLParser):
             self.story_ids.append(values.get("data-story-id") or "")
         if values.get("data-edition"):
             self.edition_ids.append(values["data-edition"] or "")
+        if values.get("data-scene-count"):
+            try:
+                self.declared_scene_count = int(values["data-scene-count"] or "")
+            except ValueError:
+                self.declared_scene_count = -1
+        if values.get("data-paragraph-count"):
+            try:
+                self.declared_paragraph_count = int(values["data-paragraph-count"] or "")
+            except ValueError:
+                self.declared_paragraph_count = -1
+        if values.get("data-scene"):
+            try:
+                self.scene_ids.append(int(values["data-scene"] or ""))
+            except ValueError:
+                self.scene_ids.append(-1)
         if tag == "a" and "github.com/Hozren" in (values.get("href") or ""):
             self.author_links += 1
         if tag == "img":
@@ -41,6 +61,18 @@ class LinkParser(HTMLParser):
             if source:
                 self.links.append(source)
                 self.images.append((source, values.get("alt", "")))
+            for candidate in (values.get("srcset") or "").split(","):
+                source_set = candidate.strip().split(" ", 1)[0]
+                if source_set:
+                    self.links.append(source_set)
+        if tag == "div" and "scene-copy" in (values.get("class") or "").split():
+            self.in_scene_copy = True
+        elif tag == "p" and self.in_scene_copy:
+            self.reader_paragraphs += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self.in_scene_copy:
+            self.in_scene_copy = False
 
 
 def local_target(root: Path, page: Path, link: str) -> Path | None:
@@ -74,6 +106,12 @@ def main() -> None:
             errors.append(f"duplicate or missing story ids in {page.relative_to(root)}")
         if "/stories/" in page.as_posix() and not parser_.edition_ids:
             errors.append(f"story has no downloadable editions in {page.relative_to(root)}")
+        if "/stories/" in page.as_posix():
+            expected_scenes = list(range(1, (parser_.declared_scene_count or 0) + 1))
+            if parser_.declared_scene_count is None or parser_.scene_ids != expected_scenes:
+                errors.append(f"story reader has incomplete or unordered scenes in {page.relative_to(root)}")
+            if parser_.declared_paragraph_count is None or parser_.reader_paragraphs != parser_.declared_paragraph_count:
+                errors.append(f"story reader has incomplete paragraphs in {page.relative_to(root)}")
         if parser_.author_links == 0:
             errors.append(f"author link missing in {page.relative_to(root)}")
         for source, alt in parser_.images:
