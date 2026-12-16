@@ -1,0 +1,30 @@
+{
+  "id": "mishonok-tim-i-kontsert-na-bis",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "order": 110,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим и концерт на бис",
+      "summary": "Тим превращает случайные звуки тела в представление, обижает бабушку и лишь в тесном домике понимает разницу между случайностью и шуткой за чужой счёт."
+    },
+    "en": {
+      "title": "Mouse Tim and the Encore Concert",
+      "summary": "Tim turns accidental body sounds into a show, upsets Grandma, and only inside a cramped blanket fort learns the difference between an accident and a joke at someone else's expense."
+    },
+    "sr": {
+      "title": "Миш Тим и концерт на бис",
+      "summary": "Тим претвара случајне телесне звуке у представу, вређа баку и тек у тесној кућици од ћебади схвата разлику између случајности и шале на туђ рачун."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}
+
