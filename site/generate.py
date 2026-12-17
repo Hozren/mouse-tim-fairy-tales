@@ -13,7 +13,7 @@ import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -29,12 +29,12 @@ LOCALES: dict[str, dict[str, Any]] = {
         "t": {
             "skip": "Перейти к содержанию", "brand": "Истории про Тима", "nav_note": "Неофициальные иллюстрированные сказки", "language_nav": "Выбор языка",
             "home_eyebrow": "Домашняя библиотека", "home_title": "Истории про мышонка Тима", "home_lead": "Новые иллюстрированные истории для совместного чтения. Каждая сказка показана один раз, а доступные языковые издания можно скачать на её странице.",
-            "stories_count": "{count} сказок", "free": "Бесплатно", "catalog": "Каталог", "choose": "Выберите историю", "automatic": "Новые сказки и переводы автоматически появляются здесь после сборки.",
+            "stories_count": "{count} сказок", "free": "Бесплатно", "catalog": "Каталог", "choose": "Выберите историю", "automatic": "Новые сказки показываются первыми и автоматически появляются здесь после сборки.",
             "filter_label": "Фильтр каталога", "filter_all": "Все", "filter_children": "Детские", "filter_adults": "Для взрослых", "empty": "В этой категории пока нет сказок.",
             "open_story": "Открыть сказку", "open_story_aria": "Открыть сказку «{title}»", "cover_alt": "Обложка: {title}",
             "language_ru": "Русский", "language_en": "English", "language_sr": "Српски", "audience_children": "Для детей", "audience_adults": "Взрослая пародия",
             "description": "Каталог новых неофициальных иллюстрированных сказок про мышонка Тима.", "footer_project": "Неофициальный творческий проект", "github": "Исходники на GitHub", "all_stories": "Все сказки", "breadcrumbs": "Хлебные крошки",
-            "author": "Автор", "available_editions": "Доступные издания", "edition_files": "Издание на языке: {language}", "download_epub": "Скачать EPUB", "download_pdf": "Скачать PDF", "open_files": "Открыть файлы издания", "release": "Версия и файлы в GitHub Releases",
+            "author": "Автор", "published": "Опубликовано", "available_editions": "Доступные издания", "edition_files": "Издание на языке: {language}", "download_epub": "Скачать EPUB", "download_pdf": "Скачать PDF", "open_files": "Открыть файлы издания", "release": "Версия и файлы в GitHub Releases",
             "read_online": "Читать на странице", "look_inside": "Веб-книга", "story_start": "Читать сказку", "preview_note": "Полный текст со всеми иллюстрациями. Можно читать прямо здесь, не скачивая книгу.",
             "reading_language": "Текст доступен на языке: {language}", "back_to_top": "Вернуться к обложке", "back_catalog": "Все сказки",
             "scene": "Сцена {number}", "scene_alt": "Иллюстрация к сцене {number} сказки «{title}»",
@@ -46,12 +46,12 @@ LOCALES: dict[str, dict[str, Any]] = {
         "t": {
             "skip": "Skip to content", "brand": "Stories about Tim", "nav_note": "Unofficial illustrated stories", "language_nav": "Choose language",
             "home_eyebrow": "Family library", "home_title": "Tim the Little Mouse Stories", "home_lead": "New illustrated stories to read together. Each story appears once, with every available language edition offered on its page.",
-            "stories_count": "{count} stories", "free": "Free", "catalog": "Catalog", "choose": "Choose a story", "automatic": "New stories and translations appear here automatically after they are built.",
+            "stories_count": "{count} stories", "free": "Free", "catalog": "Catalog", "choose": "Choose a story", "automatic": "Newest stories appear first and are added here automatically after they are built.",
             "filter_label": "Catalog filter", "filter_all": "All", "filter_children": "Children’s", "filter_adults": "For adults", "empty": "There are no stories in this category yet.",
             "open_story": "Open story", "open_story_aria": "Open “{title}”", "cover_alt": "Cover: {title}",
             "language_ru": "Russian", "language_en": "English", "language_sr": "Serbian", "audience_children": "For children", "audience_adults": "Adult parody",
             "description": "A catalog of new unofficial illustrated stories about Tim the Little Mouse.", "footer_project": "Unofficial creative project", "github": "Source on GitHub", "all_stories": "All stories", "breadcrumbs": "Breadcrumbs",
-            "author": "Author", "available_editions": "Available editions", "edition_files": "{language} edition", "download_epub": "Download EPUB", "download_pdf": "Download PDF", "open_files": "Open edition files", "release": "Version and files on GitHub Releases",
+            "author": "Author", "published": "Published", "available_editions": "Available editions", "edition_files": "{language} edition", "download_epub": "Download EPUB", "download_pdf": "Download PDF", "open_files": "Open edition files", "release": "Version and files on GitHub Releases",
             "read_online": "Read on this page", "look_inside": "Web book", "story_start": "Read the story", "preview_note": "The complete text with every illustration. Read it here without downloading the book.",
             "reading_language": "Text available in: {language}", "back_to_top": "Back to the cover", "back_catalog": "All stories",
             "scene": "Scene {number}", "scene_alt": "Illustration for scene {number} of “{title}”",
@@ -63,12 +63,12 @@ LOCALES: dict[str, dict[str, Any]] = {
         "t": {
             "skip": "Пређи на садржај", "brand": "Приче о Тиму", "nav_note": "Незваничне илустроване приче", "language_nav": "Избор језика",
             "home_eyebrow": "Породична библиотека", "home_title": "Приче о мишу Тиму", "home_lead": "Нове илустроване приче за заједничко читање. Свака прича је приказана једном, а сва доступна језичка издања налазе се на њеној страници.",
-            "stories_count": "{count} прича", "free": "Бесплатно", "catalog": "Каталог", "choose": "Изаберите причу", "automatic": "Нове приче и преводи се аутоматски појављују после израде.",
+            "stories_count": "{count} прича", "free": "Бесплатно", "catalog": "Каталог", "choose": "Изаберите причу", "automatic": "Најновије приче су приказане прве и аутоматски се појављују после израде.",
             "filter_label": "Филтер каталога", "filter_all": "Све", "filter_children": "За децу", "filter_adults": "За одрасле", "empty": "У овој категорији још нема прича.",
             "open_story": "Отвори причу", "open_story_aria": "Отвори причу „{title}”", "cover_alt": "Корица: {title}",
             "language_ru": "Руски", "language_en": "Енглески", "language_sr": "Српски", "audience_children": "За децу", "audience_adults": "Пародија за одрасле",
             "description": "Каталог нових незваничних илустрованих прича о мишу Тиму.", "footer_project": "Незванични креативни пројекат", "github": "Изворни код на GitHub-у", "all_stories": "Све приче", "breadcrumbs": "Путања странице",
-            "author": "Аутор", "available_editions": "Доступна издања", "edition_files": "Издање на језику: {language}", "download_epub": "Преузми EPUB", "download_pdf": "Преузми PDF", "open_files": "Отвори датотеке издања", "release": "Верзија и датотеке на GitHub Releases",
+            "author": "Аутор", "published": "Објављено", "available_editions": "Доступна издања", "edition_files": "Издање на језику: {language}", "download_epub": "Преузми EPUB", "download_pdf": "Преузми PDF", "open_files": "Отвори датотеке издања", "release": "Верзија и датотеке на GitHub Releases",
             "read_online": "Читај на страници", "look_inside": "Веб-књига", "story_start": "Читај причу", "preview_note": "Цео текст са свим илустрацијама. Причу можете читати овде без преузимања књиге.",
             "reading_language": "Текст је доступан на језику: {language}", "back_to_top": "Назад на корицу", "back_catalog": "Све приче",
             "scene": "Сцена {number}", "scene_alt": "Илустрација за сцену {number} приче „{title}”",
@@ -97,6 +97,7 @@ class Story:
     author_url: str
     cover: Path
     audience: str
+    published: str
     order: int
     editions: dict[str, Edition]
 
@@ -178,6 +179,11 @@ def load_stories(root: Path, repository: str, releases: list[dict[str, Any]]) ->
         audience = data.get("audience", "children")
         if audience not in {"children", "adults"}:
             raise ValueError(f"unsupported audience: {site_path}")
+        published = data.get("published", "")
+        try:
+            date.fromisoformat(published)
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"invalid published date, expected YYYY-MM-DD: {site_path}") from error
         edition_defs = data.get("editions") or {}
         if not edition_defs:
             raise ValueError(f"story has no editions: {site_path}")
@@ -198,8 +204,8 @@ def load_stories(root: Path, repository: str, releases: list[dict[str, Any]]) ->
             if not scenes:
                 raise ValueError(f"edition has no scenes: {book_path}")
             editions[locale] = Edition(locale, book_path, edition_slug, book["title"], book["language"], scenes, release_links(edition_slug, repository, releases))
-        stories.append(Story(slug, translations, author["name"], author["url"], cover, audience, int(data.get("order", 1000)), editions))
-    return sorted(stories, key=lambda item: (item.order, item.title("ru").casefold()))
+        stories.append(Story(slug, translations, author["name"], author["url"], cover, audience, published, int(data.get("order", 1000)), editions))
+    return sorted(stories, key=lambda item: (-date.fromisoformat(item.published).toordinal(), -item.order, item.title("ru").casefold()))
 
 
 def save_webp(source: Path, destination: Path, width: int, quality: int = 82) -> None:
@@ -273,6 +279,15 @@ def language_label(locale: str, interface_locale: str) -> str:
     return LOCALES[interface_locale]["t"][f"language_{locale}"]
 
 
+def published_date(value: str, locale: str) -> str:
+    published = date.fromisoformat(value)
+    if locale == "en":
+        months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        return f"{months[published.month - 1]} {published.day}, {published.year}"
+    suffix = "." if locale == "sr" else ""
+    return f"{published.day:02d}.{published.month:02d}.{published.year}{suffix}"
+
+
 def story_labels(story: Story, locale: str) -> tuple[str, str]:
     t = LOCALES[locale]["t"]
     audience_label = t["audience_adults"] if story.audience == "adults" else t["audience_children"]
@@ -291,7 +306,7 @@ def index_page(stories: list[Story], base_url: str, repository: str, locale: str
   <a class="story-cover" href="stories/{story.slug}/" tabindex="-1" aria-hidden="true"><img src="{asset_prefix}covers/{story.slug}-560.webp" srcset="{asset_prefix}covers/{story.slug}-560.webp 560w, {asset_prefix}covers/{story.slug}-900.webp 900w" sizes="(max-width: 650px) 100vw, (max-width: 900px) 50vw, 33vw" width="560" height="840" alt="{esc(t['cover_alt'].format(title=title))}" loading="lazy"></a>
   <div class="story-body">
     <div class="story-tags"><span class="tag">{audience_label}</span><span class="tag">{esc(edition_labels)}</span></div>
-    <h3>{esc(title)}</h3><p class="byline">{t['author']}: <a href="{esc(story.author_url)}">{esc(story.author_name)}</a></p><p>{esc(story.summary(locale))}</p>
+    <p class="published-date">{t['published']}: <time datetime="{story.published}">{published_date(story.published, locale)}</time></p><h3>{esc(title)}</h3><p class="byline">{t['author']}: <a href="{esc(story.author_url)}">{esc(story.author_name)}</a></p><p>{esc(story.summary(locale))}</p>
     <a class="card-link" href="stories/{story.slug}/" aria-label="{esc(t['open_story_aria'].format(title=title))}">{t['open_story']}</a>
   </div>
 </article>""")
@@ -354,7 +369,7 @@ def story_page(story: Story, base_url: str, repository: str, locale: str) -> str
   <img src="{asset_prefix}scenes/{story.slug}-{index:02d}-760.webp" srcset="{asset_prefix}scenes/{story.slug}-{index:02d}-760.webp 760w, {asset_prefix}scenes/{story.slug}-{index:02d}-1200.webp 1200w" sizes="(max-width: 650px) calc(100vw - 3.2rem), (max-width: 1100px) 46vw, 540px" width="1200" height="800" alt="{esc(scene_alt)}" loading="lazy" decoding="async">
   <div><p class="scene-label">{t['scene'].format(number=f'{index:02d}')}</p><div class="scene-copy" lang="{esc(edition.language)}">{paragraphs}</div></div>
 </article>""")
-    json_ld = json.dumps({"@context": "https://schema.org", "@type": "Book", "name": title, "author": {"@type": "Person", "name": story.author_name, "url": story.author_url}, "description": summary, "image": cover_url, "url": story_url, "isFamilyFriendly": story.audience == "children", "workExample": [{"@type": "Book", "name": item.title, "inLanguage": item.language} for item in story.editions.values()]}, ensure_ascii=False).replace("</", "<\\/")
+    json_ld = json.dumps({"@context": "https://schema.org", "@type": "Book", "name": title, "author": {"@type": "Person", "name": story.author_name, "url": story.author_url}, "datePublished": story.published, "description": summary, "image": cover_url, "url": story_url, "isFamilyFriendly": story.audience == "children", "workExample": [{"@type": "Book", "name": item.title, "inLanguage": item.language} for item in story.editions.values()]}, ensure_ascii=False).replace("</", "<\\/")
     return f"""{head(title, summary, asset_prefix, story_url, locale, alternates(base_url, story.slug), cover_url)}
 <body>
 {header(home, locale, base_url, story.slug)}
@@ -363,7 +378,7 @@ def story_page(story: Story, base_url: str, repository: str, locale: str) -> str
   <section class="book-hero">
     <picture class="detail-cover"><img src="{asset_prefix}covers/{story.slug}-900.webp" width="900" height="1350" alt="{esc(t['cover_alt'].format(title=title))}"></picture>
     <div class="detail-copy"><p class="eyebrow">{audience_label}</p><h1>{esc(title)}</h1>
-      <p class="byline detail-byline">{t['author']}: <a href="{esc(story.author_url)}">{esc(story.author_name)}</a></p><p class="detail-summary">{esc(summary)}</p><div class="detail-meta"><span class="pill">{esc(edition_labels)}</span><span class="pill">EPUB · PDF · HTML</span></div>
+      <p class="byline detail-byline">{t['author']}: <a href="{esc(story.author_url)}">{esc(story.author_name)}</a></p><p class="published-date detail-published">{t['published']}: <time datetime="{story.published}">{published_date(story.published, locale)}</time></p><p class="detail-summary">{esc(summary)}</p><div class="detail-meta"><span class="pill">{esc(edition_labels)}</span><span class="pill">EPUB · PDF · HTML</span></div>
       <p><a class="button primary read-online" href="#read-story">{t['read_online']}</a></p>
       {download_editions(story, locale)}
     </div>

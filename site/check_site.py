@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -24,6 +25,7 @@ class LinkParser(HTMLParser):
         self.scene_ids: list[int] = []
         self.reader_paragraphs = 0
         self.in_scene_copy = False
+        self.published_dates: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -56,6 +58,8 @@ class LinkParser(HTMLParser):
                 self.scene_ids.append(-1)
         if tag == "a" and "github.com/Hozren" in (values.get("href") or ""):
             self.author_links += 1
+        if tag == "time" and values.get("datetime"):
+            self.published_dates.append(values["datetime"] or "")
         if tag == "img":
             source = values.get("src")
             if source:
@@ -104,9 +108,18 @@ def main() -> None:
             errors.append(f"invalid language switch in {page.relative_to(root)}")
         if parser_.story_ids and (len(parser_.story_ids) != len(set(parser_.story_ids)) or not all(parser_.story_ids)):
             errors.append(f"duplicate or missing story ids in {page.relative_to(root)}")
+        try:
+            parsed_dates = [date.fromisoformat(value) for value in parser_.published_dates]
+        except ValueError:
+            parsed_dates = []
+            errors.append(f"invalid published date in {page.relative_to(root)}")
+        if parser_.story_ids and (len(parsed_dates) != len(parser_.story_ids) or parsed_dates != sorted(parsed_dates, reverse=True)):
+            errors.append(f"catalog is not sorted by published date in {page.relative_to(root)}")
         if "/stories/" in page.as_posix() and not parser_.edition_ids:
             errors.append(f"story has no downloadable editions in {page.relative_to(root)}")
         if "/stories/" in page.as_posix():
+            if len(parsed_dates) != 1:
+                errors.append(f"story page has no single published date in {page.relative_to(root)}")
             expected_scenes = list(range(1, (parser_.declared_scene_count or 0) + 1))
             if parser_.declared_scene_count is None or parser_.scene_ids != expected_scenes:
                 errors.append(f"story reader has incomplete or unordered scenes in {page.relative_to(root)}")
