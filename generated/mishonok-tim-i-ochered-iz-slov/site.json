@@ -25,6 +25,9 @@
   "editions": {
     "ru": {
       "book": "book.json"
+    },
+    "sr": {
+      "book": "editions/sr/book.json"
     }
   }
 }
