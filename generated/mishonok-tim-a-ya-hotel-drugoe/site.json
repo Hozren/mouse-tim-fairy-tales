@@ -1,0 +1,30 @@
+{
+  "id": "mishonok-tim-a-ya-hotel-drugoe",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "children",
+  "published": "2026-12-23",
+  "order": 120,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим. А я хотел другое!",
+      "summary": "Тим принимает подарок и завтрак как неправильно выполненные заказы, хотя его никто не спрашивал. Долгая прогулка и зеркальный сюрприз для Лили помогают ему отличить своё желание от права обесценивать чужую заботу."
+    },
+    "en": {
+      "title": "Tim the Little Mouse: But I Wanted Something Else!",
+      "summary": "Tim treats a surprise gift and a prepared breakfast like incorrect orders, even though nobody asked him to choose. A long outing and a mirrored surprise for Lili help him separate his wishes from the way he responds to other people's care."
+    },
+    "sr": {
+      "title": "Миш Тим: А ја сам хтео нешто друго!",
+      "summary": "Тим се према поклону изненађења и припремљеном доручку понаша као према погрешним поруџбинама, иако га нико није питао да бира. Дуг излет и Лилина реакција на његов поклон помажу му да одвоји своје жеље од начина на који прихвата туђу пажњу."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}
