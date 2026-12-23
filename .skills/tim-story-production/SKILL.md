@@ -1,6 +1,6 @@
 ---
 name: tim-story-production
-description: Create a new unofficial illustrated children's story in the local «Мышонок Тим» project from a user premise, preserving the selected canon, the corpus-derived literary model, character continuity, scene-by-scene illustration coverage, project artifacts, and validated EPUB3 and PDF editions. Use for writing or rebuilding one complete story; do not use for corpus analysis alone or for editing original books in origin/.
+description: Create, substantively revise, or rebuild an unofficial illustrated children's story in the local «Мышонок Тим» project, with corpus-based literary design, paragraph-by-paragraph natural-language editing, consistent illustrations, and validated EPUB3/PDF editions. Not for corpus analysis alone or editing original books in origin/.
 ---
 
 # Tim Story Production
@@ -13,8 +13,9 @@ Before writing:
 2. Choose one canon explicitly. For the Topo Tip canon use Tim, Lily, Teddy, family and the preschool world; never merge it with Diana Bulusheva's separate green-forest canon.
 3. Preserve the user's premise and its concrete required beats. Ask only when a missing choice would materially change the story.
 4. Read [references/production-workflow.md](references/production-workflow.md) and follow its literary, visual, artifact, and quality gates.
+5. For new prose or a substantive revision, read [references/natural-language-review.md](references/natural-language-review.md). Compare primary texts, assess every paragraph on the subjective 1–10 naturalness scale, revise weak passages, and preserve the before/after editorial report in `docs/`.
 
-Create the text and scene plan before generating images. Build a visual character anchor first, then use it as a reference for the cover and every scene. Generate original compositions with the corpus's broad visual qualities; do not copy a published illustration or request imitation of a named illustrator.
+Create the full draft and provisional scene plan, complete the natural-language review, then finalize scenes before generating images. Do not substitute a successful build or a high average score for a coherent whole-story reread. Build a visual character anchor first, then use it as a reference for the cover and every scene. Generate original compositions with the corpus's broad visual qualities; do not copy a published illustration or request imitation of a named illustrator.
 
 Keep shared master images in `images/`. Create `book.json` only after text and scene numbering are final; its schema is in [references/book-json-schema.md](references/book-json-schema.md). Create the required website manifest described in [references/site-json-schema.md](references/site-json-schema.md), including the first publication date and localized title and summary for every supported website locale. The first checked edition may remain at the story root. Add later translations below `editions/<locale>/`, set `source_root` to `../..` when they reuse the canonical story images, and register them in the same `site.json`; never create a second top-level story directory or copy the master illustrations for a translation.
 

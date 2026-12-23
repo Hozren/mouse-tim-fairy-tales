@@ -27,6 +27,8 @@ For this corpus, a practical target is roughly 700–1100 Russian words, dominat
 
 Edit aloud. Check that every speaker is clear, no paragraph carries several unrelated actions, the resolution follows from the conflict, and the ending shows changed behavior rather than merely announcing it.
 
+Before moving to illustration, complete the mandatory [natural-language editorial review](natural-language-review.md): compare relevant primary texts, preserve a baseline, score every paragraph on the subjective 1–10 scale with a reason, revise weak passages, and reread the whole story. Save the before/after report in `docs/`; follow the reference for coverage, paragraph mappings, justified compromises, and stopping criteria. Apply this gate to substantial rewrites too, without retroactively editing unrelated books.
+
 ## 3. Scene architecture
 
 Create `scene-plan.md` before illustration. The established project default is one cover plus 17 story scenes; use 16–18 story scenes when the premise needs a slightly different rhythm. Do not pad the sequence to hit a number.
@@ -44,6 +46,8 @@ Each scene should contain one visually legible dramatic beat. Across the whole s
 - resolved family play or mirror application.
 
 Number scenes continuously as `scene-01` through `scene-N`. Keep the same numbering in `scene-plan.md`, image filenames, `image-manifest.md`, and `book.json`.
+
+Finalize this plan after the prose review. Keep a provisional plan during drafting, but do not let an unreviewed sentence become an expensive fixed illustration requirement.
 
 ## 4. Visual production
 
@@ -89,6 +93,8 @@ Publication EPUB/PDF files belong in ignored `_dist/<story-slug>/` and GitHub Re
 
 `story.md` is the editorial master. `design-notes.md` records how corpus recommendations were applied and labels the work unofficial. `prompts.md` records the shared generation specification. `image-manifest.md` records actual filenames, dimensions, scene meaning, tool, and quality checks. `book.json` is the final assembly manifest; do not duplicate unfinished drafts into it.
 
+The paragraph-level editorial report belongs in `docs/`, not in publication text or the reusable skill. Link it from `design-notes.md` and `validation.md`; keep its final text and paragraph mapping synchronized with the delivered edition.
+
 ## 6. EPUB and PDF assembly and verification
 
 Use `scripts/build_epub.py` with the story directory. It produces EPUB3 with XHTML, CSS, OPF, navigation, NCX fallback, cover metadata, and all scene images.
@@ -122,6 +128,9 @@ Before reporting completion, confirm all of the following:
 - adult help does not erase child agency;
 - the solution is concrete and tested;
 - no explicit shaming moral replaces the dramatic resolution;
+- every prose paragraph is covered by the natural-language review, with evidence-based editorial reasons rather than automatic scores;
+- identified fixable language and continuity problems are resolved, the whole story has been reread, and retained compromises are explicit;
+- the report, `story.md`, and `book.json` describe the same final text; revised paragraphs are verified in the rebuilt editions and HTML reader;
 - cover, anchor, and every planned scene exist and were visually inspected;
 - manifests and filenames agree;
 - EPUB validation succeeds;
