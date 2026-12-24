@@ -10,22 +10,24 @@
 
 | Сказка | Абзацев | Изменено | Слов после | Отчёт |
 |---|---:|---:|---:|---|
-| Мышонок Тим и очередь из слов | 110 | 27 | 1148 | [mishonok-tim-i-ochered-iz-slov](mishonok-tim-i-ochered-iz-slov-editorial-review.md) |
-| Мышонок Тим и полиция чистых комнат | 130 | 9 | 1131 | [mishonok-tim-i-politsiya-chistyh-komnat](mishonok-tim-i-politsiya-chistyh-komnat-editorial-review.md) |
-| Мышонок Тим. Папа спит! | 115 | 16 | 1147 | [mishonok-tim-papa-spit](mishonok-tim-papa-spit-editorial-review.md) |
-| Мышонок Тим и большая зимняя горка | 136 | 14 | 1405 | [mishonok-tim-i-bolshaya-zimnyaya-gorka](mishonok-tim-i-bolshaya-zimnyaya-gorka-editorial-review.md) |
-| Мышонок Тим. Лили и зимнее солнышко | 104 | 11 | 917 | [mishonok-tim-lili-i-zimnee-solnyshko](mishonok-tim-lili-i-zimnee-solnyshko-editorial-review.md) |
-| Мышонок Тим говнюшничает | 110 | 11 | 1092 | [mishonok-tim-govnyushnichaet](mishonok-tim-govnyushnichaet-editorial-review.md) |
-| Мышонок Тим. Лили надевает всё сразу! | 72 | 17 | 859 | [mishonok-tim-lili-nadevaet-vse-srazu](mishonok-tim-lili-nadevaet-vse-srazu-editorial-review.md) |
-| Мышонок Тим опять уронил прод | 84 | 3 | 701 | [mishonok-tim-opyat-uronil-prod](mishonok-tim-opyat-uronil-prod-editorial-review.md) |
-| Мышонок Тим и пирог по-своему | 133 | 24 | 1198 | [mishonok-tim-i-pirog-po-svoemu](mishonok-tim-i-pirog-po-svoemu-editorial-review.md) |
-| Мышонок Тим и день ремонта | 121 | 28 | 1193 | [mishonok-tim-i-den-remonta](mishonok-tim-i-den-remonta-editorial-review.md) |
+| Мышонок Тим и очередь из слов | 110 | 27 | 1022 | [mishonok-tim-i-ochered-iz-slov](mishonok-tim-i-ochered-iz-slov-editorial-review.md) |
+| Мышонок Тим и полиция чистых комнат | 130 | 9 | 1034 | [mishonok-tim-i-politsiya-chistyh-komnat](mishonok-tim-i-politsiya-chistyh-komnat-editorial-review.md) |
+| Мышонок Тим. Папа спит! | 115 | 16 | 1057 | [mishonok-tim-papa-spit](mishonok-tim-papa-spit-editorial-review.md) |
+| Мышонок Тим и большая зимняя горка | 136 | 14 | 1296 | [mishonok-tim-i-bolshaya-zimnyaya-gorka](mishonok-tim-i-bolshaya-zimnyaya-gorka-editorial-review.md) |
+| Мышонок Тим. Лили и зимнее солнышко | 104 | 11 | 840 | [mishonok-tim-lili-i-zimnee-solnyshko](mishonok-tim-lili-i-zimnee-solnyshko-editorial-review.md) |
+| Мышонок Тим говнюшничает | 110 | 11 | 1005 | [mishonok-tim-govnyushnichaet](mishonok-tim-govnyushnichaet-editorial-review.md) |
+| Мышонок Тим. Лили надевает всё сразу! | 72 | 17 | 789 | [mishonok-tim-lili-nadevaet-vse-srazu](mishonok-tim-lili-nadevaet-vse-srazu-editorial-review.md) |
+| Мышонок Тим опять уронил прод | 84 | 3 | 659 | [mishonok-tim-opyat-uronil-prod](mishonok-tim-opyat-uronil-prod-editorial-review.md) |
+| Мышонок Тим и пирог по-своему | 133 | 24 | 1081 | [mishonok-tim-i-pirog-po-svoemu](mishonok-tim-i-pirog-po-svoemu-editorial-review.md) |
+| Мышонок Тим и день ремонта | 121 | 28 | 1088 | [mishonok-tim-i-den-remonta](mishonok-tim-i-den-remonta-editorial-review.md) |
+
+Число слов посчитано по буквенно-цифровым словам с внутренними дефисами; отдельные знаки тире и пунктуация не считаются словами.
 
 Итого: 160 изменённых абзацев; остальные сохранены после проверки. 169 сцен, без смены нумерации и состава иллюстраций. Для всех исходных и финальных абзацев соответствие ID один к одному.
 
 ## Проверки исходников и изображений
 
-Проверяются совпадение `story.md` и `book.json`, полнота отчётов, сохранность прочих полей манифестов, исключений, переводов и изображений. Просмотрены контактные листы всех сцен с изменёнными абзацами; ключевые изображённые действия сохранены. Иллюстрации показывают один момент сцены, а не каждое промежуточное движение. После просмотра в «Пироге по-своему» сохранён перенос стаканчиков на подносе. Перечитаны связки изменённых реплик с соседними абзацами; уточнены время, положение персонажей и предметов.
+Проверены совпадение `story.md` и `book.json`, полнота отчётов, сохранность прочих полей манифестов, исключений, переводов и изображений. Просмотрены контактные листы всех сцен с изменёнными абзацами; ключевые изображённые действия сохранены. Иллюстрации показывают один момент сцены, а не каждое промежуточное движение. После просмотра в «Пироге по-своему» сохранён перенос стаканчиков на подносе. Перечитаны связки изменённых реплик с соседними абзацами; уточнены время, положение персонажей и предметов.
 
 ## Сборка и публикация
 
@@ -33,8 +35,27 @@
 
 Существующая матрица CI собирает все зарегистрированные издания изменённой сказки: переводы могут быть пересобраны без изменения их исходного текста. Исключённые две сказки не входят в список изменённых.
 
-Статус финальных сборок: ожидает CI/CD после отправки коммита. Проверка готовых файлов будет выполнена на скачанных release assets, без локальной пересборки.
+Основная сборка [51475284103](https://github.com/Hozren/mouse-tim-fairy-tales/actions/runs/51475284103) завершилась успешно: 27 изданий. Точечная сборка «Большой зимней горки» [51475975501](https://github.com/Hozren/mouse-tim-fairy-tales/actions/runs/51475975501) также успешна. Все 10 русских EPUB/PDF скачаны из Releases; проверены каждый абзац и порядок текста в обоих форматах, соответствие одной сцены одной странице PDF, автор, структура EPUB. Просмотрены страницы с изменённым текстом. [Pages 51476366701](https://github.com/Hozren/mouse-tim-fairy-tales/actions/runs/51476366701) успешно завершил генерацию, проверку и deploy. На публичных страницах всех десяти сказок сверены каждый русский абзац, порядок текста и ссылки на release assets нужного source SHA.
 
 ### Проверка первого CI-PDF
 
-В сборке 0a1b783 у «Большой зимней горки» последняя короткая реплика сцены 2 попала на отдельную страницу. Сокращены две соседние фразы без изменения действия; исправление проверяется новой CI-сборкой, локальная пересборка не запускалась.
+В сборке 0a1b783 у «Большой зимней горки» последняя короткая реплика сцены 2 попала на отдельную страницу. Сокращены две соседние фразы без изменения действия; исправление подтверждено новой CI-сборкой f3d2508: 18 страниц, каждая сцена целиком на своей странице. Локальная пересборка не запускалась.
+
+## Проверенные русские release assets
+
+Для девяти сказок source SHA — `0a1b783c4b2ccd8697df61eab421ffdfbc7b212b`; для «Большой зимней горки» — `f3d2508eade7b8efce1c35ee17d4dfa4a8d67ea4`.
+
+| Сказка | Страниц PDF | EPUB, байт | PDF, байт |
+|---|---:|---:|---:|
+| mishonok-tim-i-ochered-iz-slov | 18 | 3930770 | 3956014 |
+| mishonok-tim-i-politsiya-chistyh-komnat | 18 | 3593190 | 3619726 |
+| mishonok-tim-papa-spit | 18 | 3707974 | 3734152 |
+| mishonok-tim-i-bolshaya-zimnyaya-gorka | 18 | 3834177 | 3860897 |
+| mishonok-tim-lili-i-zimnee-solnyshko | 17 | 3706655 | 3729918 |
+| mishonok-tim-govnyushnichaet | 18 | 3662962 | 3688313 |
+| mishonok-tim-lili-nadevaet-vse-srazu | 18 | 4291964 | 4316183 |
+| mishonok-tim-opyat-uronil-prod | 18 | 4117904 | 4141815 |
+| mishonok-tim-i-pirog-po-svoemu | 18 | 3901494 | 3927867 |
+| mishonok-tim-i-den-remonta | 18 | 3625977 | 3652214 |
+
+Итог: все проверки пройдены. 20 русских файлов из CI/Releases скопированы в локальный `_dist/` без пересборки; побайтовое совпадение проверено SHA-256. Два исключения, все переводы, site.json, изображения и origin/ не изменялись.
