@@ -13,7 +13,7 @@
 | Мышонок Тим и очередь из слов | 110 | 27 | 1148 | [mishonok-tim-i-ochered-iz-slov](mishonok-tim-i-ochered-iz-slov-editorial-review.md) |
 | Мышонок Тим и полиция чистых комнат | 130 | 9 | 1131 | [mishonok-tim-i-politsiya-chistyh-komnat](mishonok-tim-i-politsiya-chistyh-komnat-editorial-review.md) |
 | Мышонок Тим. Папа спит! | 115 | 16 | 1147 | [mishonok-tim-papa-spit](mishonok-tim-papa-spit-editorial-review.md) |
-| Мышонок Тим и большая зимняя горка | 136 | 14 | 1414 | [mishonok-tim-i-bolshaya-zimnyaya-gorka](mishonok-tim-i-bolshaya-zimnyaya-gorka-editorial-review.md) |
+| Мышонок Тим и большая зимняя горка | 136 | 14 | 1405 | [mishonok-tim-i-bolshaya-zimnyaya-gorka](mishonok-tim-i-bolshaya-zimnyaya-gorka-editorial-review.md) |
 | Мышонок Тим. Лили и зимнее солнышко | 104 | 11 | 917 | [mishonok-tim-lili-i-zimnee-solnyshko](mishonok-tim-lili-i-zimnee-solnyshko-editorial-review.md) |
 | Мышонок Тим говнюшничает | 110 | 11 | 1092 | [mishonok-tim-govnyushnichaet](mishonok-tim-govnyushnichaet-editorial-review.md) |
 | Мышонок Тим. Лили надевает всё сразу! | 72 | 17 | 859 | [mishonok-tim-lili-nadevaet-vse-srazu](mishonok-tim-lili-nadevaet-vse-srazu-editorial-review.md) |
@@ -34,3 +34,7 @@
 Существующая матрица CI собирает все зарегистрированные издания изменённой сказки: переводы могут быть пересобраны без изменения их исходного текста. Исключённые две сказки не входят в список изменённых.
 
 Статус финальных сборок: ожидает CI/CD после отправки коммита. Проверка готовых файлов будет выполнена на скачанных release assets, без локальной пересборки.
+
+### Проверка первого CI-PDF
+
+В сборке 0a1b783 у «Большой зимней горки» последняя короткая реплика сцены 2 попала на отдельную страницу. Сокращены две соседние фразы без изменения действия; исправление проверяется новой CI-сборкой, локальная пересборка не запускалась.
