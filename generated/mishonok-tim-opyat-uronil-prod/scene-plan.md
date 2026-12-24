@@ -105,3 +105,7 @@ Monday meeting around wooden table: badger manager calmly explaining, Tim writes
 Абзацы 78–84.
 
 Tim closing laptop with sly innocent sideways glance; hedgehog awake in adjacent armchair holding mug, cozy room, quiet comic ending. No sinister atmosphere.
+
+## Русская редактура 2026-12-24
+
+Сверено с финальным `story.md` и `book.json`: порядок сцен, ключевые действия и существующие иллюстрации сохранены. Изменены речевые формулировки и локальные связки; точный актуальный текст — в `story.md`, поабзацные соответствия — в редакторском отчёте из `docs/`.

@@ -43,19 +43,7 @@
 
 ## Сборка EPUB и PDF
 
-Для сборки нужны Python 3.12 и зависимости из `.github/requirements-build.txt`.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r .github/requirements-build.txt
-
-python .skills/tim-story-production/scripts/build_epub.py \
-  generated/mishonok-tim-lili-nadevaet-vse-srazu
-
-python .skills/tim-story-production/scripts/build_pdf.py \
-  generated/mishonok-tim-lili-nadevaet-vse-srazu
-```
+По правилу пользователя от 2026-12-24 сборка EPUB/PDF и сайта выполняется строго через GitHub Actions. Локально редактируются и проверяются исходники; готовые EPUB/PDF для проверки скачиваются из GitHub Releases. Push изменённых сказок запускает выборочную сборку автоматически.
 
 По умолчанию сборки сохраняются в игнорируемый `_dist/<story-slug>/`, а не рядом с исходниками. Готовые книги: [GitHub Releases](https://github.com/Hozren/mouse-tim-fairy-tales/releases).
 
@@ -69,11 +57,7 @@ GitHub Actions анализирует Git diff, находит изменённ�
 
 После успешного завершения сборочного workflow запускается публикация GitHub Pages. Генератор `site/generate.py` сам находит все `generated/*/site.json`, создаёт ровно одну карточку и одну страницу на сказку, оптимизированные WebP-обложки и полную HTML-читалку со всеми сценами, абзацами и иллюстрациями. Для сюжетных изображений создаются адаптивные версии 760 и 1200 px с ленивой загрузкой. Дата первой публикации отображается на карточке и странице книги, записывается в JSON-LD, а каталог сортируется от новых сказок к старым. Интерфейс публикуется на русском, английском и сербском языках; переключатель RUS / ENG / SRB сохраняет открытую сказку и показывает соответствующее готовое издание, а при отсутствии перевода явно обозначает язык доступного текста. На странице также перечислены все реально существующие издания, и для каждого подставляются собственные EPUB/PDF из Releases.
 
-```bash
-python site/generate.py --fetch-releases
-python site/check_site.py _site
-python -m http.server 8000 --directory _site
-```
+Каталог генерируется и проверяется в workflow `Publish story catalog` после успешной сборки книг; локальную генерацию не запускать.
 
 Материалы витрины хранятся рядом с исходниками каждой сказки в обязательном `site.json`: стабильный id, общая обложка, автор, аудитория, дата первой публикации `published`, порядок для разрешения совпадающих дат, локализованные названия и описания для RUS/ENG/SRB и перечень готовых изданий. Полная схема: [.skills/tim-story-production/references/site-json-schema.md](.skills/tim-story-production/references/site-json-schema.md). Локализация карточки не означает, что книга уже переведена: в `editions` добавляются только фактически подготовленные и проверенные версии.
 
@@ -87,6 +71,8 @@ python -m http.server 8000 --directory _site
 6. Проверить соответствие сцен иллюстрациям и обновить [реестр артефактов](docs/artifact-registry.md).
 
 ## Документация
+
+- [Русская редактура десяти сказок: отчёты и проверки](docs/russian-naturalness-2026-12-24.md)
 
 - [Литературный анализ корпуса](docs/literary-analysis.md)
 - [Сборка сказок в GitHub Actions](docs/build-pipeline.md)
