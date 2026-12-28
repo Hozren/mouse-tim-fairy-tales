@@ -1,0 +1,30 @@
+{
+  "id": "mishonok-tim-my-pochti-gotovy",
+  "author": {
+    "name": "Андрей Тумаков",
+    "url": "https://github.com/Hozren"
+  },
+  "cover": "images/cover.png",
+  "audience": "adults",
+  "published": "2026-12-28",
+  "order": 130,
+  "translations": {
+    "ru": {
+      "title": "Мышонок Тим. Мы почти готовы!",
+      "summary": "Две семейные поездки к морю: сборы в последний момент отнимают вечер и силы, а подготовка заранее оставляет время для купания, спокойного ужина и отдыха. История для взрослых и детей."
+    },
+    "en": {
+      "title": "Tim the Little Mouse: We’re Almost Ready!",
+      "summary": "Two family trips to the seaside show how last-minute packing costs everyone time and energy, while preparing ahead leaves room for swimming, dinner and rest. A story for adults and children."
+    },
+    "sr": {
+      "title": "Миш Тим: Скоро смо спремни!",
+      "summary": "Два породична путовања на море показују како паковање у последњем тренутку одузима време и снагу, а припрема унапред оставља времена за купање, вечеру и одмор. Прича за одрасле и децу."
+    }
+  },
+  "editions": {
+    "ru": {
+      "book": "book.json"
+    }
+  }
+}

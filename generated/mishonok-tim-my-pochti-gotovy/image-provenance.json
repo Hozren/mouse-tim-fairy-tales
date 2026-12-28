@@ -1,0 +1,78 @@
+{
+  "cover": {
+    "source_file": "exec-aeb8ba0e-5295-4e6a-bd77-ea9fc68d47a7.png",
+    "corrected": false
+  },
+  "scene-01": {
+    "source_file": "exec-d953ade7-5ba4-44fc-9e99-d7477cd5da1e.png",
+    "corrected": false
+  },
+  "scene-02": {
+    "source_file": "exec-54b43d92-138e-40a1-8e85-218bb599df9e.png",
+    "corrected": false
+  },
+  "scene-03": {
+    "source_file": "exec-d0d60c34-a342-46a1-8e7e-7e79e1dac773.png",
+    "corrected": false
+  },
+  "scene-04": {
+    "source_file": "exec-f7dcfe86-46bd-442b-a226-91d099e75d27.png",
+    "corrected": false
+  },
+  "scene-05": {
+    "source_file": "exec-6697aa8e-fcb9-4149-8e6c-44479e68c788.png",
+    "corrected": true
+  },
+  "scene-06": {
+    "source_file": "exec-27ca94dc-8cb2-41d9-8770-df4f8645a066.png",
+    "corrected": false
+  },
+  "scene-07": {
+    "source_file": "exec-35222e74-ebb0-443e-9644-c55664cd5411.png",
+    "corrected": false
+  },
+  "scene-08": {
+    "source_file": "exec-57625379-45f6-4691-9eb7-6bc7aa931f76.png",
+    "corrected": false
+  },
+  "scene-09": {
+    "source_file": "exec-adbdbbaf-baa3-4d80-b4f2-86bd2e9d9f34.png",
+    "corrected": true
+  },
+  "scene-10": {
+    "source_file": "exec-8b9aad21-04ad-4323-b526-0df2ab3db97d.png",
+    "corrected": true
+  },
+  "scene-11": {
+    "source_file": "exec-efd76b09-3d05-449c-9f64-665422e4d491.png",
+    "corrected": false
+  },
+  "scene-12": {
+    "source_file": "exec-d7947598-9bd0-4700-b3e8-7c8927c478e0.png",
+    "corrected": true
+  },
+  "scene-13": {
+    "source_file": "exec-c82a9909-24c1-4393-93a3-1bd358675c66.png",
+    "corrected": false
+  },
+  "scene-14": {
+    "source_file": "exec-f456421c-59d6-44d3-b2d3-3af598763b6f.png",
+    "corrected": true
+  },
+  "scene-15": {
+    "source_file": "exec-a3b43ddb-ee5f-418d-8d89-ef9e69fb59d0.png",
+    "corrected": false
+  },
+  "scene-16": {
+    "source_file": "exec-193177fa-57e9-4b52-9bc5-171836baf6ee.png",
+    "corrected": false
+  },
+  "scene-17": {
+    "source_file": "exec-803d85d6-c96b-4251-9447-c4496ab4fd81.png",
+    "corrected": true
+  },
+  "character-anchor": {
+    "source_file": "exec-dc9b4b0b-cf72-4de9-a553-d1fab2f62a53.png",
+    "corrected": true
+  }
+}
